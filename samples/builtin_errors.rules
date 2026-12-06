@@ -1,0 +1,31 @@
+def dynamic_helper():
+    return "git"
+
+prefix_rule(
+    pattern=["git", "push"],
+    decision="deny",
+    justification="   ",
+)
+
+prefix_rule(
+    pattern=["git", "reset"],
+    decision="prompt-user",
+)
+
+prefix_rule(
+    pattern=["git", "status"],
+    decision="allow",
+    match=["git log"],
+    not_match=["git status -s"],
+)
+
+network_rule(
+    host="*.example.com",
+    protocol="ftp",
+    decision="allow",
+)
+
+host_executable(
+    name="git",
+    paths=["bin/git", "/usr/bin/python3"],
+)
