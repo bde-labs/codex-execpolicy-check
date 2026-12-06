@@ -1,0 +1,6 @@
+[
+  ["/usr/bin/git", "status"],
+  ["/usr/bin/git", "push", "origin", "main"],
+  ["/usr/local/bin/git", "status"],
+  ["curl", "https://api.example.com"]
+]

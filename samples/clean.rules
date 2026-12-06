@@ -1,0 +1,37 @@
+GIT = "git"
+READ_ONLY = ["status", "diff", "log"]
+
+host_executable(
+    name="git",
+    paths=["/usr/bin/git"],
+)
+
+prefix_rule(
+    pattern=[GIT, READ_ONLY],
+    decision="allow",
+    justification="Allow read-only git inspection commands",
+    match=["git status", ["/usr/bin/git", "diff", "--stat"]],
+    not_match=["git push origin main", "/usr/local/bin/git status"],
+)
+
+prefix_rule(
+    pattern=["git", "push"],
+    decision="forbidden",
+    justification="Block git push without review",
+    match=["git push origin main"],
+    not_match=["git status"],
+)
+
+network_rule(
+    host="api.example.com",
+    protocol="https",
+    decision="allow",
+    justification="Allow HTTPS API calls",
+)
+
+network_rule(
+    host="blocked.example",
+    protocol="https_connect",
+    decision="deny",
+    justification="Deny blocked host",
+)
