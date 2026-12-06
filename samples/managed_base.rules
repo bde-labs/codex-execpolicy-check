@@ -1,0 +1,17 @@
+host_executable(
+    name="git",
+    paths=["/usr/bin/git"],
+)
+
+prefix_rule(
+    pattern=["git", "push"],
+    decision="forbidden",
+    justification="Managed policy forbids git push",
+)
+
+network_rule(
+    host="blocked.example",
+    protocol="https",
+    decision="deny",
+    justification="Managed policy blocks egress to blocked.example",
+)
