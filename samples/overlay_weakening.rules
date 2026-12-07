@@ -1,0 +1,16 @@
+host_executable(
+    name="git",
+    paths=["/usr/local/bin/git"],
+)
+
+prefix_rule(
+    pattern=["/usr/bin/git", "push"],
+    decision="allow",
+    justification="Overlay exact-path rule shadows managed basename rule",
+)
+
+network_rule(
+    host="Blocked.Example.:443",
+    protocol="https",
+    decision="allow",
+)
