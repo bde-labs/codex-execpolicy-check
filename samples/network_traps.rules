@@ -1,0 +1,24 @@
+network_rule(
+    host="prompt-me.example",
+    protocol="https",
+    decision="prompt",
+    justification="Prompt is silently dropped by compiled_network_domains",
+)
+
+network_rule(
+    host="example.com",
+    protocol="https",
+    decision="deny",
+)
+
+network_rule(
+    host="Example.COM.:443",
+    protocol="http-connect",
+    decision="allow",
+)
+
+network_rule(
+    host="Example.COM:443.",
+    protocol="https",
+    decision="allow",
+)
